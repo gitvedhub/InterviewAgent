@@ -1,0 +1,46 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// -------------------- MODELS --------------------
+
+// Stores user account details
+model User {
+  id          String  @id @default(cuid())         // unique user ID
+  name        String
+  email       String   @unique                     // must be unique
+  password    String
+  profilePic  String?                              // optional field
+  createdAt   DateTime @default(now())
+  sessions    InterviewSession[]                   // relation to InterviewSession
+}
+
+// Each interview session the user creates
+model InterviewSession {
+  id          String   @id @default(cuid())
+  title       String
+  resumeUrl   String?                              // link to uploaded resume
+  jdText      String?                              // job description text
+  status      String   @default("pending")          // pending | completed
+  createdAt   DateTime @default(now())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  feedbacks   Feedback[]                           // relation to Feedback
+}
+
+// AI-generated feedback and scores
+model Feedback {
+  id          String   @id @default(cuid())
+  category    String                                // e.g. "communication"
+  rating      Int                                   // 1–10 score
+  comment     String?                               // optional notes
+  createdAt   DateTime @default(now())
+  sessionId   String
+  session     InterviewSession @relation(fields: [sessionId], references: [id])
+}
