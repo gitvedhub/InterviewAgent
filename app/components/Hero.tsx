@@ -9,6 +9,7 @@ export default function Hero() {
 
   return (
     <section className="bg-gradient-to-b from-blue-100 to-blue-50 py-20 relative overflow-hidden">
+      {/* Decorative background blobs */}
       <div className="absolute top-0 left-0 w-72 h-72 bg-blue-200 rounded-full blur-3xl opacity-30" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20" />
 
@@ -40,24 +41,24 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right side preview */}
+        {/* Right side preview (video placeholder) */}
         <div className="lg:w-1/2">
-          <div className="rounded-2xl border-2 border-blue-200 p-3 shadow-lg bg-white">
-            <div className="h-64 flex items-center justify-center text-gray-400 text-center">
+          <div className="rounded-2xl border-2 border-blue-200 p-3 shadow-lg bg-white relative overflow-hidden">
+            <div className="h-64 flex items-center justify-center text-center bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl">
               <div>
-                <div className="text-lg font-medium text-blue-700">
-                  Interactive AI Interview Dashboard
+                <div className="text-lg font-semibold text-blue-700 mb-2">
+                  🎬 Video Advertisement Placeholder
                 </div>
-                <div className="mt-2 text-sm text-gray-500">
-                  Resume-based mock sessions and instant analysis
-                </div>
+                <p className="text-sm text-gray-600">
+                  This section will feature your app’s promotional or demo video.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Modal */}
+      {/* Auth Modal */}
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </section>
   );
